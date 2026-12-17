@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamileth Guerra · Portafolio</title>
+<meta name="description" content="Operadora de cámara y auxiliar audiovisual en Panamá. Cámara en vivo, edición y contenido para marcas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b0b0b;
+    --paper: #ffffff;
+    --soft: #f4f4ef;
+    --yellow: #ffd60a;
+    --turq: #19c3b5;
+    --muted: #5b5b5b;
+    --title: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --accent: "Varela Round", "Nunito", system-ui, sans-serif;
+    --body: "Nunito", system-ui, sans-serif;
+    --gap: clamp(16px, 3vw, 32px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img, video, svg, iframe { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { padding: 0 20px; max-width: 1200px; margin: 0 auto; }
+
+  h1, h2, h3 { font-family: var(--title); font-weight: 900; letter-spacing: -0.03em; line-height: 0.95; text-transform: uppercase; }
+  .tag { font-family: var(--accent); font-weight: 600; font-size: 14px; display: inline-block; background: var(--yellow); padding: 4px 12px; border-radius: 999px; }
+  .eyebrow { font-family: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .lead { font-family: var(--accent); font-size: clamp(18px, 2.2vw, 22px); max-width: 44ch; }
+  .sec-title { font-size: clamp(40px, 8vw, 84px); margin-bottom: 36px; }
+  section { padding: 72px 0; }
+  .soft { background: var(--soft); }
+  .block-gap { margin-top: 14px; }
+  .link { font-family: var(--accent); font-weight: 600; }
+
+  /* Cabecera */
+  header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.94); backdrop-filter: blur(6px); border-bottom: 2px solid var(--ink); }
+  header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; row-gap: 6px; padding-top: 10px; padding-bottom: 8px; }
+  .brand { font-family: var(--title); font-weight: 900; text-transform: uppercase; text-decoration: none; letter-spacing: -0.02em; font-size: 16px; white-space: nowrap; }
+  nav.main { display: none; width: 100%; flex-direction: column; font-family: var(--accent); font-weight: 600; font-size: 17px; border-top: 2px solid var(--ink); margin-top: 8px; }
+  nav.main.open { display: flex; }
+  nav.main a { padding: 12px 0; border-bottom: 1px solid #ddd; }
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 22px; line-height: 1; background: var(--yellow); border: 2px solid var(--ink); border-radius: 50%; cursor: pointer; }
+  nav.main a { text-decoration: none; white-space: nowrap; }
+  nav.main a:hover { color: var(--turq); }
+
+  /* Presentación */
+  .intro { padding: 24px 0 0; overflow: hidden; }
+  .intro-top { display: grid; gap: 8px; align-items: center; }
+  .intro-text h1 { font-size: clamp(38px, 13vw, 150px); margin-top: 18px; line-height: 1.06; }
+  .hl { background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 3px / 100% calc(100% - 3px); padding: 0 .12em; }
+  .fullname { margin-top: 18px; font-family: var(--title); font-weight: 900; text-transform: uppercase; font-size: clamp(16px, 2vw, 22px); letter-spacing: -0.01em; }
+  .fullname .hl { background-size: 100% calc(100% - 7px); background-position: 0 7px; padding: 0 .3em; }
+  .intro-art { position: relative; width: min(76vw, 350px); margin: 0 auto; }
+  .intro-art::before { content: ""; position: absolute; width: 82%; aspect-ratio: 1; border-radius: 50%; background: var(--yellow); left: 12%; top: 8%; }
+  .avatar { position: relative; width: 100%; }
+  .intro .lead { margin-top: 10px; text-align: justify; hyphens: auto; }
+  .what { display: grid; gap: 14px; margin-top: 22px; padding: 0 clamp(20px, 4vw, 56px); }
+  .what div { border-top: 5px solid var(--yellow); padding-top: 12px; }
+  .what strong { font-family: var(--title); font-weight: 900; text-transform: uppercase; font-size: 20px; display: block; }
+  .what span { font-family: var(--accent); color: var(--muted); }
+
+  .marquee { background: var(--ink); color: var(--paper); overflow: hidden; white-space: nowrap; padding: 14px 0; margin-top: 56px; }
+  .marquee div { display: inline-block; font-family: var(--title); font-weight: 900; text-transform: uppercase; font-size: 22px; animation: slide 22s linear infinite; }
+  .marquee span { margin: 0 22px; }
+  .marquee .y { color: var(--yellow); }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Medios */
+  .vid { position: relative; border-radius: 14px; overflow: hidden; background: var(--ink); aspect-ratio: 16 / 9; }
+  .vid video { width: 100%; height: 100%; object-fit: cover; }
+  .vid .badge { position: absolute; left: 10px; bottom: 10px; font-family: var(--accent); font-weight: 600; font-size: 12px; background: var(--yellow); color: var(--ink); padding: 3px 9px; border-radius: 999px; pointer-events: none; transition: opacity .3s; }
+  .vid.playing .badge { opacity: 0; }
+  .capture { width: 100%; max-width: 420px; border-radius: 14px; border: 1px solid #ddd; }
+  figcaption { font-family: var(--accent); font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+  .gallery { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+  .exp-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  .exp-photos img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; }
+
+  /* Vista previa al pasar el cursor (en teléfono se ve abierta) */
+  details.peek { position: relative; display: inline-block; max-width: 100%; vertical-align: top; }
+  details.peek > summary { list-style: none; cursor: pointer; font-family: var(--accent); font-weight: 600; background: var(--yellow); padding: 6px 14px; border-radius: 999px; display: inline-block; }
+  details.peek > summary::-webkit-details-marker { display: none; }
+  .peek-body { margin-top: 10px; background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 16px; }
+  .peek-body img { width: 100%; border-radius: 10px; }
+  @media (hover: hover) and (pointer: fine) {
+    details.peek[open] > .peek-body { position: absolute; z-index: 10; left: 0; top: calc(100% + 6px); width: min(440px, 80vw); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  }
+
+  /* Proyectos */
+  .project { border-top: 2px solid var(--ink); padding: 28px 0 56px; display: grid; gap: 22px; opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .project.in { opacity: 1; transform: none; }
+  .project .num { font-family: var(--title); font-weight: 900; font-size: 64px; line-height: 1; color: var(--turq); }
+  .project h3 { font-size: clamp(32px, 6vw, 56px); margin-top: 6px; }
+  .project .role { font-family: var(--accent); font-weight: 600; margin-top: 8px; }
+  .project p.desc { max-width: 62ch; margin-top: 10px; text-align: justify; hyphens: auto; }
+  .project ul { margin-top: 12px; padding-left: 18px; }
+  .project li { margin: 4px 0; }
+  .campaigns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .period { display: inline-block; background: var(--ink); color: var(--yellow); font-family: var(--accent); font-weight: 600; font-size: 14px; padding: 4px 12px; border-radius: 999px; margin-top: 12px; }
+  .note { font-family: var(--accent); font-weight: 600; margin-top: 12px; max-width: 60ch; }
+  .mini-reel { max-width: 340px; }
+  .mini-reel blockquote { margin: 0 !important; }
+
+  /* Valentino: versión final al lado del título y clips originales visibles */
+  .project.feature { grid-template-columns: 1fr; }
+  .feature-top { display: grid; gap: 24px; align-items: start; }
+  .feature-top .hero .vid { aspect-ratio: 16 / 9; }
+  .clips-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .clips-row .vid { aspect-ratio: 16 / 9; }
+  .clips-row figcaption { margin-bottom: 6px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--accent); font-weight: 600; font-size: 17px; background: var(--ink); color: var(--paper); padding: 14px 26px; border-radius: 999px; text-decoration: none; transition: background .2s ease, color .2s ease; border: 0; cursor: pointer; }
+  .btn:hover { background: var(--turq); color: var(--ink); }
+  .btn.y { background: var(--yellow); color: var(--ink); }
+  .btn.y:hover { background: var(--ink); color: var(--yellow); }
+  .btn.off { background: var(--paper); color: var(--ink); border: 2px dashed var(--ink); }
+  .btn-more { font-family: var(--accent); font-weight: 600; font-size: 15px; background: var(--yellow); color: var(--ink); border: 0; padding: 8px 18px; border-radius: 999px; cursor: pointer; margin-top: 10px; }
+  .btn-more:hover { background: var(--ink); color: var(--yellow); }
+
+  .project .media { align-self: stretch; display: flex; flex-direction: column; }
+  .soon { flex: 1; min-height: 460px; border: 2px dashed var(--ink); border-radius: 16px; display: grid; place-items: center; font-family: var(--title); font-weight: 900; text-transform: uppercase; font-size: clamp(22px, 3vw, 34px); color: var(--muted); }
+
+  /* Cómo trabajo como freelance */
+  .process { display: grid; gap: 16px; list-style: none; counter-reset: s; position: relative; }
+  .step { position: relative; overflow: hidden; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px; padding: 66px 22px 24px; }
+  .step::before { counter-increment: s; content: "0" counter(s); position: absolute; left: 22px; top: 18px; font-family: var(--title); font-weight: 900; font-size: 34px; color: var(--turq); line-height: 1; }
+  .step .ico { position: absolute; right: 18px; top: 18px; width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; }
+  .step .ico svg { width: 22px; height: 22px; stroke: var(--ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .step h3 { font-size: 22px; }
+  .step p { font-family: var(--accent); color: var(--muted); margin-top: 8px; max-width: 46ch; }
+  .step .rule { font-family: var(--accent); background: var(--yellow); display: inline-block; padding: 3px 12px; border-radius: 999px; margin-top: 10px; font-weight: 600; font-size: 14px; color: var(--ink); }
+  .step::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 214, 10, .7), transparent); transform: skewX(-18deg); pointer-events: none; }
+  .step:hover::after { animation: flash .9s ease; }
+  @keyframes flash { from { left: -60%; } to { left: 130%; } }
+  .process-cta { margin-top: 32px; }
+
+  /* Experiencia */
+  .exp { display: grid; gap: 22px; align-items: start; }
+  .exp-stack { display: grid; gap: 22px; }
+  .exp-item { border-top: 2px solid var(--ink); padding-top: 16px; display: grid; gap: 10px; }
+  .exp-item h3 { font-size: 24px; }
+  .exp-item .when { font-family: var(--accent); font-weight: 600; color: var(--muted); }
+  .exp-item p { max-width: 60ch; }
+
+  /* Formación y capacitación */
+  .certs { display: grid; gap: 12px; }
+  .cert { background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 16px 18px; display: grid; justify-items: start; }
+  .cert strong { font-family: var(--accent); font-size: 17px; }
+  .cert .meta { font-family: var(--accent); color: var(--muted); font-size: 15px; }
+
+  /* Ventana emergente de certificados */
+  dialog.viewer { border: 0; border-radius: 22px; padding: 0; width: min(760px, 94vw); max-height: 90vh; background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  dialog.viewer::backdrop { background: rgba(11,11,11,.7); }
+  .viewer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 22px 22px 12px; border-bottom: 2px solid var(--ink); position: sticky; top: 0; background: var(--paper); z-index: 2; }
+  .viewer-head h3 { font-size: clamp(20px, 3vw, 28px); }
+  .viewer-head p { font-family: var(--accent); color: var(--muted); margin-top: 6px; }
+  .viewer-close { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: var(--yellow); font-size: 22px; font-weight: 900; cursor: pointer; line-height: 1; }
+  .viewer-close:hover { background: var(--ink); color: var(--yellow); }
+  .viewer-body { padding: 18px 22px 24px; display: grid; gap: 14px; }
+  .viewer-body img { width: 100%; border-radius: 12px; border: 1px solid #ddd; }
+  .viewer-body .empty { font-family: var(--accent); color: var(--muted); border: 2px dashed var(--ink); border-radius: 14px; padding: 40px 16px; text-align: center; }
+  .viewer-body .open-pdf { justify-self: start; }
+
+  /* Contacto */
+  .contact { background: var(--yellow); }
+  .contact h2 { font-size: clamp(48px, 12vw, 120px); }
+  .contact .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  footer { padding: 28px 0; font-family: var(--accent); font-size: 14px; color: var(--muted); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Tableta */
+  @media (min-width: 640px) {
+    .what { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature-top { grid-template-columns: 1fr 1.4fr; }
+    .exp { grid-template-columns: 1fr 1fr; }
+    .exp-stack { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+    .certs { grid-template-columns: 1fr 1fr; }
+    .process { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* Tableta: menú horizontal y presentación en dos columnas */
+  @media (min-width: 720px) {
+    .menu-toggle { display: none; }
+    header .wrap { flex-wrap: wrap; }
+    nav.main { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; width: 100%; gap: 6px 18px; border-top: 0; margin-top: 0; font-size: 15px; }
+    nav.main a { padding: 0; border-bottom: 0; }
+  }
+  @media (min-width: 640px) {
+    .intro-top { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+    .intro-text { grid-row: 1; }
+    .intro-text h1 { font-size: clamp(40px, 8vw, 100px); }
+    .intro-art { grid-column: 2; grid-row: 1 / span 2; width: min(40vw, 320px); margin: 0 0 0 auto; }
+    .intro .lead { grid-column: 1; grid-row: 2; align-self: start; margin: 22px 0 0 28px; max-width: 58ch; }
+  }
+
+  /* Escritorio */
+  @media (min-width: 960px) {
+    header .wrap { flex-wrap: nowrap; height: 60px; padding-top: 0; padding-bottom: 0; }
+    .brand { font-size: 18px; }
+    nav.main { display: flex; flex-direction: row; overflow: visible; width: auto; font-size: 15px; gap: 18px; border-top: 0; margin-top: 0; }
+    nav.main a { padding: 0; border-bottom: 0; }
+    .menu-toggle { display: none; }
+    .intro-top { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .intro-text h1 { font-size: clamp(56px, 9vw, 120px); line-height: 1.06; }
+    .intro-art { justify-content: flex-end; }
+    .intro-text { grid-row: 1; }
+    .intro-art { grid-column: 2; grid-row: 1 / span 2; width: 104%; max-width: none; margin: 0 -2% 0 auto; align-self: center; }
+    .intro .lead { grid-column: 1; grid-row: 2; align-self: start; margin: 22px 0 0 28px; max-width: 58ch; }
+    .project { grid-template-columns: 1fr 1.25fr; align-items: start; gap: 48px; }
+    .project.wide { grid-template-columns: 1fr; }
+    .project.feature { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .gallery img { aspect-ratio: 4 / 3; }
+    .process { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .exp { grid-template-columns: 1.15fr 1.15fr 1fr; gap: 32px; }
+    .exp-stack { grid-column: auto; grid-template-columns: 1fr; }
+    .certs { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .project, .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio">Jamileth Guerra</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span aria-hidden="true">☰</span></button>
+    <nav class="main" id="menu" aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#proceso">Cómo trabajo</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#formacion">Formación</a>
+      <a href="#capacitacion">Capacitación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Presentación -->
+  <section class="intro" id="inicio">
+    <div class="wrap">
+      <div class="intro-top">
+        <div class="intro-text">
+          <span class="tag">Disponible para trabajar · Panamá</span>
+          <h1>Hola, soy <span class="hl">Jamileth.</span></h1>
+          <p class="fullname"><span class="hl">Jackelinne Guerra Aguilar</span></p>
+        </div>
+        <div class="intro-art">
+          <img class="avatar" src="assets/fotos/avatar.png" alt="Ilustración de Jamileth Guerra">
+        </div>
+        <p class="lead">Soy operadora de cámara y auxiliar audiovisual. Estudio Publicidad en la Universidad de Panamá. He hecho prácticas de mercadeo, incluida una como asistente de mercadeo en TVN. Actualmente, dentro de la Universidad de Panamá, hago cámaras en vivo como auxiliar, además de edición y contenido para marcas.</p>
+      </div>
+    </div>
+    <div class="what">
+      <div><strong>Cámara en vivo</strong><span>Graduaciones, congresos y festivales, con dirección en tiempo real.</span></div>
+      <div><strong>Edición y color</strong><span>Piezas para televisión y redes, de la toma al resultado final.</span></div>
+      <div><strong>Contenido para marcas</strong><span>Videos cortos y contenido con IA para Instagram, TikTok y YouTube.</span></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>Cámara en vivo</span><span class="y">●</span><span>Edición</span><span class="y">●</span><span>Color</span><span class="y">●</span><span>Publicidad</span><span class="y">●</span><span>Contenido</span><span class="y">●</span>
+      <span>Cámara en vivo</span><span class="y">●</span><span>Edición</span><span class="y">●</span><span>Color</span><span class="y">●</span><span>Publicidad</span><span class="y">●</span><span>Contenido</span><span class="y">●</span>
+    </div>
+  </div>
+
+  <!-- 2. Proyectos -->
+  <section id="proyectos">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Proyectos</h2>
+
+      <!-- 01 Graduaciones -->
+      <article class="project wide">
+        <div class="info">
+          <span class="num">01</span>
+          <p class="eyebrow">Cámara en vivo · 2023–2026</p>
+          <h3>Graduaciones FACOS</h3>
+          <p class="role">Cámara 1 · Campus Media, Universidad de Panamá</p>
+          <p class="desc">Como cámara principal (cámara 1), me enfocaba en la entrega del diploma a cada estudiante, en transmisiones en vivo. Cada encuadre se decide en el momento, siguiendo la dirección.</p>
+          <ul>
+            <li><a class="link" href="https://www.youtube.com/@campusmediatv6053/streams" target="_blank" rel="noopener">Graduación 2026 Tarde</a></li>
+            <li><a class="link" href="https://www.youtube.com/@campusmediatv6053/streams" target="_blank" rel="noopener">Graduación 2026 Mañana</a></li>
+            <li><a class="link" href="https://www.youtube.com/@campusmediatv6053/streams" target="_blank" rel="noopener">Ceremonia de Graduación 2023–2024</a></li>
+            <li><a class="link" href="https://www.youtube.com/@campusmediatv6053/streams" target="_blank" rel="noopener">Ceremonia de Graduación 2024–2025</a></li>
+          </ul>
+        </div>
+        <div class="gallery">
+          <img src="assets/fotos/facos-camara.jpg" alt="Cámara frente al fondo de Felicidades Graduandos de FACOS">
+          <img src="assets/fotos/facos-ceremonia.webp" alt="Cámara de operadora en el estrado de la ceremonia">
+        </div>
+      </article>
+
+      <!-- 02 Valentino -->
+      <article class="project feature">
+        <div class="feature-top">
+          <div class="info">
+            <span class="num">02</span>
+            <p class="eyebrow">Publicidad televisiva · 2026</p>
+            <h3>Cuña Valentino</h3>
+            <p class="role">Proyecto de la universidad, grupo de 5 · Mi parte: edición, color y tomas de producto</p>
+            <p class="desc">Cuña de 30 segundos para un perfume de lujo. Participé en el brief del grupo. Grabé las dos tomas de primer plano del producto y las manos, hice la edición y la colorización, y ajusté el material de mis compañeros al guion sin cambiar la idea del grupo. El guion lo escribió un compañero. Proyecto académico, sin relación con la marca.</p>
+            <button class="btn-more" type="button" data-viewer data-title="Guion final de Valentino" data-meta="Storyline V. Final · guion escrito por un compañero del grupo" data-src="assets/guion/pagina-1.jpg,assets/guion/pagina-2.jpg" data-pdf="assets/valentino-guion-final.pdf">Ver guion completo</button>
+          </div>
+          <figure class="hero">
+            <figcaption>Versión final</figcaption>
+            <div class="vid">
+              <video controls playsinline preload="auto" poster="assets/valentino-poster.jpg" aria-label="Cuña Valentino, versión final"><source src="assets/valentino-final.webm" type="video/webm"><source src="assets/valentino-final.mp4" type="video/mp4"></video>
+            </div>
+          </figure>
+        </div>
+        <div class="clips-row">
+          <figure>
+            <figcaption>Original · modelo</figcaption>
+            <div class="vid">
+              <video controls playsinline preload="auto" poster="assets/valentino-clips/poster-modelo.jpg" aria-label="Clip de la modelo"><source src="assets/valentino-clips/clip-modelo.webm" type="video/webm"><source src="assets/valentino-clips/clip-modelo.mp4" type="video/mp4"></video>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>Original · producto</figcaption>
+            <div class="vid">
+              <video controls playsinline preload="auto" poster="assets/valentino-clips/poster-producto.jpg" aria-label="Clip del producto"><source src="assets/valentino-clips/clip-producto.webm" type="video/webm"><source src="assets/valentino-clips/clip-producto.mp4" type="video/mp4"></video>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 03 Caki -->
+      <article class="project">
+        <div class="info">
+          <span class="num">03</span>
+          <p class="eyebrow">Contenido para redes · Julio–agosto 2026</p>
+          <h3>Caki Print Shop</h3>
+          <p class="role">Imprenta · Contenido para Instagram, Facebook, WhatsApp y TikTok</p>
+          <p class="desc">Entregué 7 videos completos en dos meses, uno cada dos días, sin guion previo. Cada pieza tenía un tema u objetivo concreto, como vender un producto o generar interés en un servicio. Además, creé contenido diario para redes, estados de WhatsApp y publicaciones espontáneas.</p>
+          <span class="period">Mis videos: julio–agosto 2026</span>
+          <p class="note">Solo son míos los videos de julio–agosto. El resto del perfil no es mi trabajo.</p>
+          <p class="block-gap"><a class="link" href="https://www.instagram.com/cakiprint/" target="_blank" rel="noopener">Ver el Instagram de Caki Print Shop</a></p>
+        </div>
+        <div class="media">
+          <figure class="mini-reel">
+            <figcaption>Video · julio–agosto 2026</figcaption>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Db_zzNBEs_i/" data-instgrm-version="14" style="max-width:340px; min-width:240px; width:100%;"></blockquote>
+          </figure>
+          <img class="capture" src="assets/fotos/caki-pagina.png" alt="Perfil de Instagram de Caki Print Shop" style="margin-top:18px">
+        </div>
+      </article>
+
+      <!-- 04 Hallyu -->
+      <article class="project">
+        <div class="info">
+          <span class="num">04</span>
+          <p class="eyebrow">Contenido con IA · 2026</p>
+          <h3>Hallyu K-Store</h3>
+          <p class="role">Tienda de moda y belleza coreana · Instagram completo</p>
+          <p class="desc">Creo el contenido completo de Instagram de la tienda: dos campañas distintas, con modelos diferentes para cada trabajo, usando herramientas de IA para imagen y video. Todo el contenido se produjo en un mes. Es un freelance de 3 meses, que cierra en diciembre, para una tienda coreana que envía a Latinoamérica, incluido Panamá.</p>
+          <p class="block-gap"><a class="link" href="https://www.instagram.com/hallyu.kstore/" target="_blank" rel="noopener">Ver el Instagram de Hallyu K-Store</a></p>
+          <div class="campaigns">
+            <details class="peek">
+              <summary>Campaña Arirang (9 piezas)</summary>
+              <div class="peek-body"><img src="assets/fotos/hallyu-grid-arirang.webp" alt="Las 9 piezas de la campaña Arirang"></div>
+            </details>
+            <details class="peek">
+              <summary>Campaña Keep Swimming (9 piezas)</summary>
+              <div class="peek-body"><img src="assets/fotos/hallyu-grid-swimming.webp" alt="Las 9 piezas de la campaña Keep Swimming"></div>
+            </details>
+          </div>
+        </div>
+        <div class="media">
+          <img class="capture" src="assets/fotos/hallyu-perfil.png" alt="Perfil de Instagram de Hallyu K-Store">
+        </div>
+      </article>
+
+      <!-- 05 Almacenamiento aduanero (próximamente) -->
+      <article class="project">
+        <div class="info">
+          <span class="num">05</span>
+          <p class="eyebrow">Manual de marca y contenido B2B · Próximamente</p>
+          <h3>Almacenamiento aduanero</h3>
+          <p class="role">Manual de marca y contenido para redes sociales</p>
+          <p class="desc">Me solicitaron contenido para redes sociales, pero la empresa no tenía marca ni manual de marca. Por eso el primer paso fue crear el manual de marca y, después, empezar la producción de contenido. Los canales principales son página web, LinkedIn, Instagram y Facebook, porque su contenido es B2B (de empresa a empresa).</p>
+        </div>
+        <div class="media">
+          <div class="soon">Próximamente en el portafolio</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. Cómo trabajo -->
+  <section id="proceso" class="soft">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Cómo trabajo<br>como freelance</h2>
+      <ol class="process">
+        <li class="step reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3z"/><path d="M16 11l5-3v8l-5-3"/></svg></span>
+          <h3>Reunión y diagnóstico</h3>
+          <p>Hablamos para conocer la marca y lo que necesita. El anticipo y las fechas se acuerdan en la misma reunión.</p>
+          <span class="rule">Anticipo y fechas</span>
+        </li>
+        <li class="step reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></span>
+          <h3>Brief o cuestionario</h3>
+          <p>Si la marca ya tiene brief, lo reviso. Si no, preparo un cuestionario para armarlo juntas.</p>
+        </li>
+        <li class="step reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>
+          <h3>Producción</h3>
+          <p>Grabación, fotografía o creación de contenido, según el trabajo. Tomo en cuenta a quien contrata en cada etapa.</p>
+        </li>
+        <li class="step reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>
+          <h3>Entrega</h3>
+          <p>La entrega oficial se hace en las fechas acordadas.</p>
+          <span class="rule">Entrega con pago total</span>
+        </li>
+      </ol>
+      <div class="process-cta">
+        <a class="btn y" href="#contacto">Contáctame para tu proyecto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Experiencia -->
+  <section id="experiencia">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Experiencia</h2>
+      <div class="exp">
+        <article class="exp-item reveal">
+          <p class="when">Oct – dic 2025</p>
+          <h3>Asistente de Gerencia de Mercadeo</h3>
+          <p>TVN Media · Práctica profesional. Planificación de comunicación, revisión de piezas audiovisuales para televisión y plataformas digitales, y logística de activaciones de marca.</p>
+          <div class="exp-photos">
+            <img src="assets/fotos/tvmax-carpa.jpg" alt="Carpa de TVMAX en un evento">
+            <img src="assets/fotos/tvmax-equipo.jpg" alt="Equipo de TVMAX Deportes en una activación">
+            <img src="assets/fotos/tvmax-grill.jpg" alt="Puesto de TVMAX Deportes con parrilla">
+            <img src="assets/fotos/tvn-selfie.jpg" alt="Detrás de cámaras en un evento de TVN Media">
+          </div>
+        </article>
+        <article class="exp-item reveal">
+          <p class="when">2023 – 2026</p>
+          <h3>Operadora de cámara</h3>
+          <p>Campus Media, Universidad de Panamá. Transmisiones en vivo de graduaciones, CortoFest 2023 y el Congreso Científico. Segmentos de entrevistas de los Premios Excelencia 2024.</p>
+          <div class="exp-photos">
+            <img src="assets/fotos/presentacion-camara.jpg" alt="Operadora de cámara con trípode durante una grabación">
+            <img src="assets/fotos/facos-estrado.png" alt="Operadora de cámara junto al estrado con la bandera">
+          </div>
+        </article>
+        <div class="exp-stack">
+        <article class="exp-item reveal">
+          <p class="when">Mayo 2024</p>
+          <h3>Captadora de datos</h3>
+          <p>Tribunal Electoral de Panamá. Captura y digitalización de papeletas, con trabajo coordinado en equipo.</p>
+        </article>
+        <article class="exp-item reveal">
+          <p class="when">Ene – mar 2024</p>
+          <h3>Empleada de tienda y contenido</h3>
+          <p>TheCollector507. Fotografía de producto, artes para redes, inventario y caja.</p>
+        </article>
+        <article class="exp-item reveal">
+          <p class="when">2025 – 2026</p>
+          <h3>Contenido con IA y redes</h3>
+          <p>Hallyu K-Store, Caki Print Shop y contenido para marcas, con edición, dirección y publicación.</p>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Formación -->
+  <section id="formacion" class="soft">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Formación</h2>
+      <div class="certs">
+        <div class="cert reveal"><strong>Licenciatura en Publicidad</strong><span class="meta">Universidad de Panamá · 2022–2027 (en curso)</span></div>
+        <div class="cert reveal"><strong>Diplomado en Inteligencia Emocional y Comunicación Empática</strong><span class="meta">Universidad de Panamá · 2023 · 80 horas</span>
+          <button class="btn-more" type="button" data-viewer data-title="Diplomado en Inteligencia Emocional y Comunicación Empática" data-meta="Universidad de Panamá · 2023 · 80 horas" data-src="assets/fotos/certificado-diplomado.jpg">Ver más</button>
+        </div>
+        <div class="cert reveal"><strong>Laboratorio de Cine: Caminos y Culturas</strong><span class="meta">GECU, Delegación de la Unión Europea y REDCREA · 2025 · 40 horas</span>
+          <button class="btn-more" type="button" data-viewer data-title="Laboratorio de Cine: Caminos y Culturas" data-meta="GECU, Delegación de la Unión Europea y REDCREA · 2025 · 40 horas" data-src="assets/fotos/certificado-laboratorio-cine.jpg">Ver más</button>
+        </div>
+        <div class="cert reveal"><strong>Curso de Manejo de Cámara Filmadora</strong><span class="meta">Reportaje y transmisiones en vivo · Universidad de Panamá · 2023</span>
+          <button class="btn-more" type="button" data-viewer data-title="Curso de Manejo de Cámara Filmadora" data-meta="Reportaje y transmisiones en vivo · Universidad de Panamá · 2023" data-src="">Ver más</button>
+        </div>
+        <div class="cert reveal"><strong>Liderazgo y Trabajo en Equipo</strong><span class="meta">Universidad Católica Santa María La Antigua · 2018</span>
+          <button class="btn-more" type="button" data-viewer data-title="Liderazgo y Trabajo en Equipo" data-meta="Universidad Católica Santa María La Antigua · 2018" data-src="">Ver más</button>
+        </div>
+        <div class="cert reveal"><strong>Bachiller en Comercio con énfasis en Banca y Finanzas</strong><span class="meta">Colegio Bilingüe de Las Américas · 2019–2021</span>
+          <button class="btn-more" type="button" data-viewer data-title="Bachiller en Comercio con énfasis en Banca y Finanzas" data-meta="Colegio Bilingüe de Las Américas · 2019–2021" data-src="">Ver más</button>
+        </div>
+        <div class="cert reveal"><strong>Bachiller en Ciencias</strong><span class="meta">Academia Cristiana Bilingüe Bet-el · 2021–2023</span>
+          <button class="btn-more" type="button" data-viewer data-title="Bachiller en Ciencias" data-meta="Academia Cristiana Bilingüe Bet-el · 2021–2023" data-src="">Ver más</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Capacitación (Platzi) -->
+  <section id="capacitacion">
+    <div class="wrap">
+      <h2 class="sec-title reveal">Capacitación</h2>
+      <p class="lead reveal" style="margin-bottom:24px">Cursos en línea de Platzi, aprobados en 2026.</p>
+      <div class="certs">
+        <div class="cert reveal"><strong>ChatGPT</strong><span class="meta">Platzi · Aprobado nov 2026 · 8 horas</span>
+          <button class="btn-more" type="button" data-viewer data-title="ChatGPT" data-meta="Platzi · Aprobado nov 2026 · 8 horas" data-src="assets/certificados/platzi-chatgpt.jpg">Ver más</button>
+        </div>
+        <div class="cert reveal"><strong>Marca personal</strong><span class="meta">Platzi · Aprobado oct 2026 · 11 horas</span>
+          <button class="btn-more" type="button" data-viewer data-title="Marca personal" data-meta="Platzi · Aprobado oct 2026 · 11 horas" data-src="assets/certificados/platzi-marca-personal.jpg">Ver más</button>
+        </div>
+        <div class="cert reveal"><strong>Marca personal para emprendedores</strong><span class="meta">Platzi · Aprobado oct 2026 · 13 horas</span>
+          <button class="btn-more" type="button" data-viewer data-title="Marca personal para emprendedores" data-meta="Platzi · Aprobado oct 2026 · 13 horas" data-src="assets/certificados/platzi-marca-emprendedores.jpg">Ver más</button>
+        </div>
+        <div class="cert reveal"><strong>HTML</strong><span class="meta">Platzi · Aprobado oct 2026 · 15 horas</span>
+          <button class="btn-more" type="button" data-viewer data-title="HTML" data-meta="Platzi · Aprobado oct 2026 · 15 horas" data-src="assets/certificados/platzi-html.jpg">Ver más</button>
+        </div>
+        <div class="cert reveal"><strong>Fundamentos de fotografía</strong><span class="meta">Platzi · Aprobado oct 2026 · 17 horas</span>
+          <button class="btn-more" type="button" data-viewer data-title="Fundamentos de fotografía" data-meta="Platzi · Aprobado oct 2026 · 17 horas" data-src="assets/certificados/platzi-fotografia.jpg">Ver más</button>
+        </div>
+        <div class="cert reveal"><strong>Excel básico</strong><span class="meta">Platzi · Aprobado oct 2026 · 13 horas</span>
+          <button class="btn-more" type="button" data-viewer data-title="Excel básico" data-meta="Platzi · Aprobado oct 2026 · 13 horas" data-src="assets/certificados/platzi-excel.jpg">Ver más</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Contacto -->
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <h2 class="reveal">Hablemos.</h2>
+      <p class="lead" style="margin-top:18px">Cámara, video y contenido para marcas.</p>
+      <div class="links">
+        <a class="btn" href="mailto:jamileth.guerraa@gmail.com">jamileth.guerraa@gmail.com</a>
+        <a class="btn" href="tel:+50766043511">+507 6604-3511</a>
+        <a class="btn y" href="https://www.linkedin.com/in/jamileth-guerraa/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://www.behance.net/jamileth_guerra" target="_blank" rel="noopener">Behance</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Jamileth Guerra · Ciudad de Panamá</div>
+</footer>
+
+<!-- Ventana emergente para certificados y guion -->
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <div>
+      <h3 id="viewer-title"></h3>
+      <p id="viewer-meta"></p>
+    </div>
+    <button class="viewer-close" type="button" aria-label="Cerrar">×</button>
+  </div>
+  <div class="viewer-body" id="viewer-body"></div>
+</dialog>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+<script>
+  // Menú de teléfono y tableta: se abre con el botón y se cierra al elegir una sección
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mainMenu = document.getElementById('menu');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mainMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  mainMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    mainMenu.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Revelado al hacer scroll
+  const revealItems = document.querySelectorAll('.reveal, .project');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.15 });
+  revealItems.forEach((el) => observer.observe(el));
+
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Video que se reproduce al pasar el mouse (en escritorio) y al tocarlo (en móvil)
+  document.querySelectorAll('[data-hover]').forEach((box) => {
+    const video = box.querySelector('video');
+    if (!video) return;
+    video.addEventListener('loadedmetadata', () => { video.currentTime = 0.5; });
+    const play = () => { box.classList.add('playing'); video.play().catch(() => {}); };
+    const stop = () => { video.pause(); video.currentTime = 0.5; box.classList.remove('playing'); };
+    if (canHover) {
+      box.addEventListener('mouseenter', play);
+      box.addEventListener('mouseleave', stop);
+    } else {
+      box.addEventListener('click', () => { play(); }, { once: true });
+    }
+  });
+
+  // Vista previa de campañas de Hallyu al pasar el mouse (solo computadora)
+  if (canHover) {
+    document.querySelectorAll('details.peek').forEach((panel) => {
+      panel.addEventListener('mouseenter', () => { panel.open = true; });
+      panel.addEventListener('mouseleave', () => { panel.open = false; });
+    });
+  }
+
+  // Ventana emergente: certificados y guion
+  const viewer = document.getElementById('viewer');
+  const viewerBody = document.getElementById('viewer-body');
+  document.querySelectorAll('[data-viewer]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.getElementById('viewer-title').textContent = button.dataset.title;
+      document.getElementById('viewer-meta').textContent = button.dataset.meta;
+      viewerBody.replaceChildren(...buildViewerContent(button));
+      viewer.showModal();
+    });
+  });
+
+  function buildViewerContent(button) {
+    const sources = (button.dataset.src || '').split(',').filter(Boolean);
+    const nodes = sources.map((src) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = button.dataset.title;
+      return img;
+    });
+    if (nodes.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'Certificado pendiente de subir.';
+      nodes.push(empty);
+    }
+    if (button.dataset.pdf) {
+      const link = document.createElement('a');
+      link.className = 'btn y open-pdf';
+      link.href = button.dataset.pdf;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Abrir PDF completo';
+      nodes.push(link);
+    }
+    return nodes;
+  }
+
+  viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => { if (event.target === viewer) viewer.close(); });
+</script>
+</body>
+</html>
